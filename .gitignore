@@ -1,0 +1,6 @@
+node_modules/
+client/dist/
+server/.env
+server/capaciti.db*
+server/uploads/img/
+server/uploads/private/

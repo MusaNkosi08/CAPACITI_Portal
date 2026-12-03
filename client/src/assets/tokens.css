@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   CAPACITI design tokens
+   Brand values are fixed. Semantic values are RGB triplets so Tailwind
+   can apply opacity (see tailwind.config.js). Dark mode swaps the
+   semantic layer only: surface -> navy, text -> off-white, coral stays.
+   ------------------------------------------------------------------ */
+:root {
+  --capaciti-navy: #1B2240;
+  --capaciti-navy-soft: #2A3360;
+  --capaciti-coral: #F04E45;
+  --capaciti-coral-soft: #FDE8E6;
+  --capaciti-surface: #FFFFFF;
+  --capaciti-surface-alt: #F6F7FB;
+  --capaciti-line: #E4E7EF;
+  --capaciti-text-muted: #5A6279;
+  --capaciti-success: #1F9D55;
+  --capaciti-warning: #D97706;
+
+  --radius-card: 14px;
+  --radius-ctl: 10px;
+  --radius-pill: 999px;
+
+  /* semantic, light */
+  --c-page: 246 247 251;
+  --c-surface: 255 255 255;
+  --c-surface-alt: 246 247 251;
+  --c-line: 228 231 239;
+  --c-ink: 27 34 64;
+  --c-muted: 90 98 121;        /* 6.1:1 on white */
+  --c-accent: 211 55 46;       /* coral-strong, 4.6:1 on white */
+  --c-accent-bg: 253 232 230;
+  --c-cta: 211 55 46;          /* white text 4.6:1 */
+  --c-good: 23 122 66;
+  --c-warn: 180 83 9;
+  --c-bad: 185 28 28;
+
+  color-scheme: light;
+}
+
+.dark {
+  --c-page: 18 24 49;
+  --c-surface: 27 34 64;        /* navy */
+  --c-surface-alt: 42 51 96;    /* navy-soft */
+  --c-line: 58 68 118;
+  --c-ink: 243 244 248;         /* off-white */
+  --c-muted: 160 166 184;       /* #A0A6B8, 6.4:1 on navy */
+  --c-accent: 255 122 112;      /* light coral, 6.1:1 on navy */
+  --c-accent-bg: 74 38 52;
+  --c-cta: 211 55 46;
+  --c-good: 110 231 158;
+  --c-warn: 252 196 92;
+  --c-bad: 252 140 140;
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-page text-ink text-body;
+    min-height: 100vh;
+  }
+  h1 { @apply text-display; }
+  h2 { @apply text-title; }
+  a { @apply text-accent underline-offset-2; }
+
+  /* One focus style for everything that can take focus. */
+  :focus-visible {
+    outline: 3px solid var(--capaciti-coral);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .dark :focus-visible { outline-color: #FF7A70; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-card shadow-soft;
+  }
+  .card-pad { @apply p-5; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-ctl px-4 py-2 text-[15px] font-semibold
+           transition-colors disabled:cursor-not-allowed disabled:opacity-50 select-none;
+    min-height: 40px;
+  }
+  .btn-primary { @apply btn bg-cta text-white hover:brightness-110; }
+  .btn-secondary { @apply btn bg-surface text-ink border border-line hover:bg-surface-alt; }
+  .btn-ghost { @apply btn text-ink hover:bg-surface-alt; }
+  .btn-danger { @apply btn bg-transparent border border-bad text-bad hover:bg-bad/10; }
+  .btn-sm { @apply px-3 py-1.5 text-small; min-height: 32px; }
+
+  .icon-btn {
+    @apply inline-flex items-center justify-center rounded-ctl text-ink hover:bg-surface-alt transition-colors;
+    width: 40px; height: 40px;
+  }
+
+  .label { @apply block text-small font-semibold text-ink mb-1.5; }
+  .input {
+    @apply w-full rounded-ctl border border-line bg-surface text-ink px-3 py-2 text-[15px]
+           placeholder:text-muted focus:border-accent;
+    min-height: 40px;
+  }
+  .input[aria-invalid='true'] { @apply border-bad; }
+  .field-error { @apply mt-1 text-small text-bad; }
+  .hint { @apply mt-1 text-small text-muted; }
+
+  .pill { @apply inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 text-tiny font-semibold; }
+
+  .section-title { @apply text-title text-ink flex items-center gap-2; }
+  .section-title::before {
+    content: '›';
+    @apply text-accent font-bold;
+    font-size: 1.25em;
+    line-height: 1;
+  }
+
+  /* Chevron bullets */
+  .chev-list > li { @apply relative pl-5; }
+  .chev-list > li::before {
+    content: '›';
+    @apply absolute left-0 top-0 text-accent font-bold;
+  }
+
+  .skip-link {
+    @apply absolute left-3 -top-16 z-[100] rounded-ctl bg-cta px-4 py-2 font-semibold text-white no-underline;
+  }
+  .skip-link:focus { @apply top-3; }
+
+  .tab {
+    @apply rounded-pill px-3 py-1.5 text-small font-semibold text-muted hover:text-ink;
+  }
+  .tab[aria-selected='true'] { @apply bg-accent-bg text-accent; }
+
+  .table { @apply w-full text-small; }
+  .table th { @apply text-left font-semibold text-muted px-3 py-2 border-b border-line; }
+  .table td { @apply px-3 py-2.5 border-b border-line align-top; }
+}
+
+/* FullCalendar theming for both modes */
+.fc {
+  --fc-border-color: rgb(var(--c-line));
+  --fc-page-bg-color: rgb(var(--c-surface));
+  --fc-neutral-bg-color: rgb(var(--c-surface-alt));
+  --fc-today-bg-color: rgb(var(--c-accent-bg) / 0.6);
+  --fc-button-bg-color: rgb(var(--c-surface));
+  --fc-button-border-color: rgb(var(--c-line));
+  --fc-button-text-color: rgb(var(--c-ink));
+  --fc-button-hover-bg-color: rgb(var(--c-surface-alt));
+  --fc-button-hover-border-color: rgb(var(--c-line));
+  --fc-button-active-bg-color: rgb(var(--c-accent-bg));
+  --fc-button-active-border-color: rgb(var(--c-accent));
+  --fc-event-border-color: transparent;
+  --fc-list-event-hover-bg-color: rgb(var(--c-surface-alt));
+  color: rgb(var(--c-ink));
+  font-size: 13px;
+}
+.fc .fc-button { border-radius: var(--radius-ctl); font-weight: 600; text-transform: none; }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: rgb(var(--c-accent)); }
+.fc .fc-toolbar-title { font-size: 20px; font-weight: 600; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: rgb(var(--c-ink)); text-decoration: none; }
+.fc .fc-event { border-radius: 6px; padding: 1px 4px; }
+.fc-theme-standard .fc-list-day-cushion { background: rgb(var(--c-surface-alt)); }
+.fc .fc-list-event-title a, .fc .fc-list-event-time { color: rgb(var(--c-ink)); }

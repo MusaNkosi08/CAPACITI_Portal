@@ -1,0 +1,31 @@
+{
+  "name": "capaciti-portal-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CAPACITI Placement Portal API (Express + SQLite + SSE)",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "seed": "node db/seed.js",
+    "reset": "node -e \"require('fs').rmSync('capaciti.db',{force:true});require('fs').rmSync('capaciti.db-wal',{force:true});require('fs').rmSync('capaciti.db-shm',{force:true})\" && node db/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.11.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.2",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.10.1",
+    "pdfkit": "^0.15.2"
+  }
+}
